@@ -1,0 +1,28 @@
+# Generated from https://github.com/soodoku/soodoku.github.io/blob/main/research/catalog.json
+# Edit the catalog, not this file.
+cff-version: 1.2.0
+message: If you use these materials, please cite the paper.
+title: "Replication materials for: A Gap in Our Understanding? Reconsidering the Evidence for Partisan Knowledge Gaps"
+authors:
+  - given-names: "Carrie"
+    family-names: "Roush"
+  - given-names: "Gaurav"
+    family-names: "Sood"
+repository-code: "https://github.com/finite-sample/know_pgap_review"
+url: "https://gsood.com/research/a-gap-in-our-understanding-reconsidering-the-evidence-for-partisan-knowledge-gaps/"
+preferred-citation:
+  type: article
+  title: "A Gap in Our Understanding? Reconsidering the Evidence for Partisan Knowledge Gaps"
+  authors:
+    - given-names: "Carrie"
+      family-names: "Roush"
+    - given-names: "Gaurav"
+      family-names: "Sood"
+  journal: "Quarterly Journal of Political Science"
+  volume: "18"
+  issue: "1"
+  start: "131"
+  end: "151"
+  year: 2023
+  doi: "10.1561/100.00020178"
+  url: "https://doi.org/10.1561/100.00020178"
