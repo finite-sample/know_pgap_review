@@ -1,9 +1,5 @@
 # JnJ
 
-# Set dir
-setwd(githubdir)
-setwd("partisan_gap/")
-
 # Load libs
 # Loading the required libraries
 library(tidyverse)

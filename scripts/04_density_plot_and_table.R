@@ -1,24 +1,12 @@
-"								
-Partisan Gaps
+# 04_density_plot_and_table.R
+# Combine the item estimates and generate the density plots, Table 1,
+# and appendix tables in figs/ and tabs/. Run from the repository root.
 
-  1. Density Plot of Partisan Gaps
-  2. Summary stats
-"
-
-# Set dir 
-setwd(githubdir)
-setwd("partisan_gap/")
-
-# Load libs
-library(devtools)
-devtools::install_github("soodoku/goji")
-library(goji)
 library(dplyr)
 library(readr)
 library(xtable)
-library(sandwich)
-library(lmtest)
-library(stargazer)
+library(ggplot2)
+source("scripts/lib/table_1.R")
 
 # Colnames
 item_meta     <-  c("item_name", "survey", "study", "year")
@@ -54,6 +42,8 @@ write.csv(all_fin, "tabs/pgap_dataset_master_rep.csv", row.names = F)
 # Load dat
 p_gap <- read.csv("tabs/pgap_dataset_master_rep.csv")
 
+write_table_one(p_gap)
+
 # 1. Figure
 # ----------------------
 ggplot(p_gap, aes(sign_gap)) +
@@ -69,7 +59,7 @@ ggplot(p_gap, aes(sign_gap)) +
       panel.grid.major.y = element_line(color = "#dddddd", linetype = "dotted"),
       panel.grid.minor = element_blank(),
       plot.margin = unit(c(.5, .5, .5, .5), "cm"),
-      panel.border = element_rect(0, 0, 0, 0),
+      panel.border = element_blank(),
       legend.position = "none")
 
 ggsave("figs/partisan_gap_density.pdf", width = 7, height = 7)
@@ -91,7 +81,7 @@ ggplot(p_gap, aes(abs_sign_gap)) +
       panel.grid.major.y = element_line(color = "#dddddd", linetype = "dotted"),
       panel.grid.minor = element_blank(),
       plot.margin = unit(c(.5, .5, .5, .5), "cm"),
-      panel.border = element_rect(0, 0, 0, 0),
+      panel.border = element_blank(),
       legend.position = "none")
 
 ggsave("figs/abs_value_p_gap.pdf", width = 7, height = 7)
@@ -110,7 +100,6 @@ sum(all_fin$n_rep) + sum(all_fin$n_dem)
 
 # Number of surveys
 length(unique(all_fin$survey.y))
-# [1] 47
 
 # Range of years
 range(p_gap$year.y)
@@ -160,9 +149,8 @@ mean(p_gap$p.value[p_gap$sign_gap > 0] <= .1)
 mean(p_gap$n_rep > 100 & p_gap$n_dem > 100)
 # [1] 0.8877005
 
-# Proportion with n > 100 sample size significant
-mean(p_gap$p.value[p_gap$n_rep > 100 & p_gap$n_dem > 100] <= .05)
-# [1] 0.4939759
+# Proportion with positive gaps significant with at least 100 per party
+mean(p_gap$p.value[p_gap$sign_gap > 0 & p_gap$n_rep >= 100 & p_gap$n_dem >= 100] <= .05)
 
 # Mean absolute gap
 mean(p_gap$abs_sign_gap)
@@ -189,8 +177,8 @@ mean(p_gap$prop_d_correct)
 
 ## no lean
 # Load dat
-anes_nolean <- read_csv("tabs/anes_results.csv") %>% select(item_name, dem_minus_rep_nolean) %>% rename(dem_minus_rep = dem_minus_rep_nolean)
-anes_fin_nolean  <- anes_nolean %>% left_join(anes_filter, by = c("item_name"), keep = FALSE) %>% filter(filter == 1) %>% select(item_name, dem_minus_rep)
+anes_nolean <- read_csv("tabs/anes_results.csv") %>% select(item_name, year, dem_minus_rep_nolean) %>% rename(dem_minus_rep = dem_minus_rep_nolean)
+anes_fin_nolean  <- anes_nolean %>% left_join(anes_filter, by = c("item_name", "year"), keep = FALSE) %>% filter(filter == 1) %>% select(item_name, dem_minus_rep)
 bullock_prior_nolean <- read_csv("tabs/bullock_prior_results.csv") %>% select(item_name, dem_minus_rep_nolean) %>% rename(dem_minus_rep = dem_minus_rep_nolean)
 jnj_nolean <- read_csv("tabs/jnj.csv") %>% select(item_name, dem_minus_rep)
 all_items_nolean <-  rbind(anes_fin_nolean, bullock_prior_nolean, jnj_nolean)
@@ -301,30 +289,3 @@ print(
         caption.placement = "top",
         table.placement = "!htb",
         file = "tabs/append_table_3_retro_partisan_gap_by_item.tex")
-
-## Main text Table 1: Regression
-
-# Recoding
-## Difficulty
-p_gap$diff         <- zero1(-p_gap$prop_correct_all)
-p_gap$dk           <- zero1(p_gap$exp_dk + p_gap$exp_ns)
-p_gap$ambiguous    <- zero1(p_gap$tbyk + p_gap$afayk + p_gap$dyt + p_gap$other_enc_wording)
-
-lm_mod    <- lm(sign_gap ~ partisan_cue + response_options + dk + ambiguous + response_open_int + address_misinfo + diff + asked_election_year + as.factor(study.x), data = p_gap)
-rob_mod   <- coeftest(lm_mod, vcovHC, cluster= ~survey.y, type = 'HC2')
-
-stargazer(rob_mod, 
-       covariate.labels = c("Partisan Cue", "Number of response options", "Don't know/not sure", "Encourages guessing", "Response open to interpretation", 
-                              "Addresses misinformation", "Question difficulty", "Asked in fall of election year", "Bullock et al.", "Jerit and Barabas", "Prior et al.", "Constant"),
-
-       label = "tab:tab1",
-       dep.var.labels = "Absolute Partisan Gap",
-       title = "Predicting Absolute Value of the Partisan Gap",
-       out   = "tabs/table_1.tex")
-
-# By Topic
-p_gap$topicl <- recode(p_gap$topic, "1" = "Economic", "2" = "Health Care", "3" = "Foreign policy/nat sec", 
-                                     "4"  ="Office/cand rec", "5" = "Enviro", "6" = "Soc Security", "7" = "Guns", "8" = "Education", "9"  = "Misc")
-
-lm_mod_topic <- lm(sign_gap ~ partisan_cue + response_options + dk + ambiguous + response_open_int + address_misinfo + diff + asked_election_year + as.factor(study.x) + topicl, data = p_gap)
-coeftest(lm_mod_topic, vcovHC, cluster= ~survey.y, type = 'HC2')
