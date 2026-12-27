@@ -76,7 +76,7 @@ jnj_168,Commission rec - investing Social Security $ in stock market,jnj,1998,0,
 jnj_169,Commission rec - moving Social Security $ to reitrement accounts,jnj,1998,0,2,0,0,0,0,1,0,1,2,0,5,29,0,0,0,0,18,1
 jnj_170,Law to protect consumers in HMOs,jnj,1998,0,2,0,0,0,0,0,1,0,2,0,3,27,0,1,0,0,19,1
 jnj_171,Right to sue HMO,jnj,1998,0,2,0,0,0,0,0,1,0,2,0,3,27,0,1,0,0,19,1
-jnj_122,Existence of Medicare commission,jnj,1999,0,2,0,0,0,0,0,0,0,2,0,45,21,0,0,0,0,20,-1
+jnj_122,Existence of Medicare commission,jnj,1999,0,2,0,0,0,0,0,0,0,2,0,45,21,0,0,0,0,24,-1
 jnj_71,Country stealing nuclear tech,jnj,1999,0,0,0,0,0,0,0,1,0,3,0,43,19,0,0,0,0,21,1
 jnj_172,Senate gun bill - background checks at gun shows,jnj,1999,0,2,0,0,0,0,1,0,1,7,0,41,17,0,0,0,1,22,-1
 jnj_173,Senate gun bill - prohibits concealed carry,jnj,1999,0,2,0,0,0,0,1,0,1,7,0,41,17,0,0,0,1,22,1
@@ -132,7 +132,7 @@ jnj_36,Office recognition - Secretary of State - 2002,jnj,2002,0,0,0,0,0,0,0,0,1
 jnj_37,Office recognition - Secretary of Defense,jnj,2002,0,0,0,0,0,0,0,0,1,4,0,6,30,0,0,0,0,36,1
 jnj_39,Iran WMD,jnj,2002,0,3,0,0,0,1,0,0,1,3,0,9,33,0,0,0,1,37,1
 jnj_41,North Korea WMD,jnj,2002,0,3,0,0,0,1,0,0,1,3,0,9,33,0,0,0,1,37,1
-jnj_35,Office recognition - VP,jnj,2002,0,0,0,0,0,0,0,0,1,4,0,6,30,0,0,0,0,37,1
+jnj_35,Office recognition - VP,jnj,2002,0,0,0,0,0,0,0,0,1,4,0,6,30,0,0,0,0,36,1
 jnj_196,HIV infection rates,jnj,2002,0,3,0,0,0,0,0,0,1,9,0,4,28,0,0,0,0,38,-1
 jnj_197,HIV/AIDS prevention,jnj,2002,0,2,0,0,0,0,0,0,1,9,0,4,28,0,0,0,0,38,-1
 jnj_198,Spread of AIDS,jnj,2002,0,2,0,0,0,0,0,0,1,9,0,4,28,0,0,0,0,38,-1
@@ -176,13 +176,13 @@ jnj_100,Control of House - 2006,jnj,2006,0,2,0,0,0,0,0,1,0,9,0,6,30,0,0,0,0,48,1
 jnj_101,Office recognition - Secretary of State - 2006,jnj,2006,0,0,0,0,0,0,0,0,0,4,0,6,30,0,0,0,0,48,1
 jnj_96,Medicare drug plan - cost program for poor seniors,jnj,2006,0,2,0,0,1,0,0,0,1,2,0,5,29,0,0,0,1,45,-1
 jnj_97,Medicare drug plan - premium penalty,jnj,2006,0,2,0,0,1,0,0,0,1,2,0,5,29,0,0,0,1,45,1
-unemp_2004_p,Unemployment,prior_a,2004,0,5,0,0,0,0,0,0,0,1,0,25,1,0,1,0,1,46,1
-debt_2004_p,Debt,prior_a,2004,1,7,0,0,0,0,0,0,0,1,0,25,1,0,1,0,1,46,-1
-estate_2004_p,Estate tax,prior_a,2004,0,5,0,0,0,0,0,0,0,1,0,25,1,0,1,0,1,46,-1
-pov_2004_p,Poverty,prior_a,2004,0,9,0,0,0,0,0,0,0,1,0,25,1,0,1,0,1,46,1
-uninsur_2004_p,Uninsured,prior_a,2004,0,9,0,0,0,0,0,0,0,1,0,25,1,0,1,0,1,46,1
-debt_2008_p,Public debt,prior_b,2008,1,7,0,0,0,0,0,0,0,1,0,31,7,0,0,0,1,47,1
-estate_2008_p,Estate tax,prior_b,2008,1,5,0,0,0,0,0,0,0,1,0,31,7,0,0,0,1,47,1
-gas_2008_p,Gas price,prior_b,2008,1,9,0,0,0,0,0,0,0,9,0,31,7,0,0,0,1,47,-1
-unemp_2008_p,Unemployment,prior_b,2008,1,9,0,0,0,0,0,0,0,1,0,31,7,0,0,0,1,47,1
-uninsur_2008_p,Uninsured,prior_b,2008,1,9,0,0,0,0,0,0,0,2,0,31,7,0,0,0,1,47,1
+unemp_2004_p,Unemployment,prior_a,2004,0,5,0,0,0,0,0,0,0,1,0,25,1,0,1,0,1,49,1
+debt_2004_p,Debt,prior_a,2004,1,7,0,0,0,0,0,0,0,1,0,25,1,0,1,0,1,49,-1
+estate_2004_p,Estate tax,prior_a,2004,0,5,0,0,0,0,0,0,0,1,0,25,1,0,1,0,1,49,-1
+pov_2004_p,Poverty,prior_a,2004,0,9,0,0,0,0,0,0,0,1,0,25,1,0,1,0,1,49,1
+uninsur_2004_p,Uninsured,prior_a,2004,0,9,0,0,0,0,0,0,0,1,0,25,1,0,1,0,1,49,1
+debt_2008_p,Public debt,prior_b,2008,1,7,0,0,0,0,0,0,0,1,0,31,7,0,0,0,1,50,1
+estate_2008_p,Estate tax,prior_b,2008,1,5,0,0,0,0,0,0,0,1,0,31,7,0,0,0,1,50,1
+gas_2008_p,Gas price,prior_b,2008,1,9,0,0,0,0,0,0,0,9,0,31,7,0,0,0,1,50,-1
+unemp_2008_p,Unemployment,prior_b,2008,1,9,0,0,0,0,0,0,0,1,0,31,7,0,0,0,1,50,1
+uninsur_2008_p,Uninsured,prior_b,2008,1,9,0,0,0,0,0,0,0,2,0,31,7,0,0,0,1,50,1

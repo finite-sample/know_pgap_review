@@ -1,14 +1,9 @@
 # ANES
 
-# Set dir
-setwd(githubdir)
-setwd("partisan_gap/")
-
 # Load libs
 library(tidyverse)
 library(haven)
 library(broom)
-library(infer)
 
 # Function
 new_lm <- function(item_name, survey, study, year, data, item, rd, wt) {

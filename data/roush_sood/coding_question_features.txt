@@ -62,3 +62,10 @@ N_IND = number of Independents in sample
 MONTHS_MIDTERM = months until next midterm election; if survey spans multiple months, date is calculated from latest month
 
 MONTHS_PRESIDENTIAL = months until next presidential election; if survey spans multiple months, date is calculated from latest month
+
+SURVEY
+Each ID denotes one survey across all collections. For Jerit and Barabas, group
+items by IEnumb in PB1.dta, matched on IEqid. For ANES, CCES, MTurk and
+Knowledge Networks, group by survey series and year. IDs 46 and 47 denote
+the 2006 Jerit and Barabas surveys 19 and 22. IDs 49 and 50 denote the 2004
+and 2008 Knowledge Networks surveys. ID numbers need not be consecutive.
