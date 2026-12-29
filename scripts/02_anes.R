@@ -272,12 +272,12 @@ anes_1986 <- haven::read_dta("data/anes/anes_1986/nes1986.dta")
 anes_1986 <- anes_1986 %>%
     mutate(dem = case_when(
       V860300 == 0 | V860300 == 1 | V860300 == 2 ~ 1,
-      V860300 == 5 | V860300 == 6 | V860300 == 7 ~ 0
+      V860300 == 4 | V860300 == 5 | V860300 == 6 ~ 0
 ))
 
 anes_1986 <- anes_1986 %>%
     mutate(dem_nolean = case_when(
-      V860300 == 1 | V860300 == 2 ~ 1,
+      V860300 == 0 | V860300 == 1 ~ 1,
       V860300 == 5 | V860300 == 6 ~ 0
 ))
 
@@ -627,7 +627,7 @@ res_df[39, ] <- new_lm(item_name = "crime_92_2000_anes", survey = "ANES", study 
 
 anes_2000 <- anes_2000 %>%
     mutate(poor_1992_corr = case_when(
-      V001593 == 1 | V001596 == 1 ~ 1,
+      V001593 == 1 | V000811 == 1 ~ 1,
       V001593 == 3 | V001593 == 5 | V001593 == 8 ~ 0,
       V000811 == 3 | V000811 == 5 | V000811 == 8 ~ 0
 ))
@@ -747,7 +747,7 @@ anes_2008 <- anes_2008 %>%
 anes_2008 <- anes_2008 %>%
     mutate(unemp_corr = case_when(
       V083087 == 5 ~ 1,
-      V083087 == 1 | V083087 == 3 | V083087 == 8 ~ 0
+      V083087 == 1 | V083087 == 3 | V083087 == -8 ~ 0
 ))
 
 res_df[46, ] <- new_lm(item_name = "unemp_2008_anes", survey = "ANES", study = "ANES", year = 2008, data = anes_2008, item = "unemp_corr", rd = "dem", wt = "weight")
@@ -757,7 +757,7 @@ res_df[46, ] <- new_lm(item_name = "unemp_2008_anes", survey = "ANES", study = "
 anes_2008 <- anes_2008 %>%
     mutate(infl_corr = case_when(
       V083089 == 3 ~ 1,
-      V083089 == 1 | V083089 == 5 | V083089 == 8 ~ 0
+      V083089 == 1 | V083089 == 5 | V083089 == -8 ~ 0
 ))
 
 res_df[47, ] <- new_lm(item_name = "infl_2008_anes", survey = "ANES", study = "ANES", year = 2008, data = anes_2008, item = "infl_corr", rd = "dem", wt = "weight")
@@ -766,7 +766,7 @@ res_df[47, ] <- new_lm(item_name = "infl_2008_anes", survey = "ANES", study = "A
 anes_2008 <- anes_2008 %>%
     mutate(ineq_corr = case_when(
       V085080 == 1 ~ 1,
-      V085080 == 3 | V085080 == 5 | V085080 == 8 ~ 0
+      V085080 == 3 | V085080 == 5 | V085080 == -8 ~ 0
 ))
 
 res_df[48, ] <- new_lm(item_name = "ineq_corr", survey = "ANES", study = "ANES", year = 2008, data = anes_2008, item = "ineq_corr", rd = "dem", wt = "weight")
@@ -883,7 +883,7 @@ res_df[56, ] <- new_lm(item_name = "econ_corr", survey = "ANES", study = "ANES",
 
 anes_2016 <- anes_2016 %>%
     mutate(ineq_corr = case_when(
-      V161137 == 2 ~ 1,
+      V161137 == 1 ~ 1,
       V161137 == 2 | V161137 == 3 | V161137 == -8 ~ 0
 ))
 

@@ -52,7 +52,7 @@ ggplot(p_gap, aes(sign_gap)) +
   xlab("Signed Partisan Gap") +
   ylab("") +
   geom_vline(aes(xintercept = mean(sign_gap), color = "#330000"), linetype = "solid") + 
-  annotate("text", x=mean(p_gap$sign_gap)+.05, label="Mean = .065", y=4, size = 3.5) + 
+  annotate("text", x=mean(p_gap$sign_gap)+.05, label=sprintf("Mean = %.3f", mean(p_gap$sign_gap)), y=4, size = 3.5) +
   theme(axis.text = element_text(size = 7),
       axis.ticks = element_blank(),
       panel.grid.major.x = element_line(color = "#eeeeee"), 
@@ -74,7 +74,7 @@ ggplot(p_gap, aes(abs_sign_gap)) +
   xlab("Absolute Partisan Gap") +
   ylab("") +
   geom_vline(aes(xintercept = mean(abs_sign_gap), color = "#330000"), linetype = "solid") + 
-  annotate("text", x=mean(p_gap$abs_sign_gap)+.05, label="Mean = .092", y=4, size = 3.5) + 
+  annotate("text", x=mean(p_gap$abs_sign_gap)+.05, label=sprintf("Mean = %.3f", mean(p_gap$abs_sign_gap)), y=4, size = 3.5) +
   theme(axis.text = element_text(size = 7),
       axis.ticks = element_blank(),
       panel.grid.major.x = element_line(color = "#eeeeee"), 
@@ -96,84 +96,65 @@ nrow(all_fin)
 
 # Total number of responses
 sum(all_fin$n_rep) + sum(all_fin$n_dem)
-# [1] 162083
 
 # Number of surveys
 length(unique(all_fin$survey.y))
 
 # Range of years
 range(p_gap$year.y)
-# [1] 1986 2016
 
 # Proportion <= 0
 mean(p_gap$sign_gap <= 0)
-# [1] 0.2834225
 
 # Mean signed gap
 mean(p_gap$sign_gap)
-# [1] 0.06495512
 
 # Median signed gap
 median(p_gap$sign_gap)
-# [1] 0.04581734
 
 # SD of signed gap
 sd(p_gap$sign_gap)
-# [1] 0.1132083
 
 # Range of signed gap
 range(p_gap$sign_gap)
-#  [1] -0.1625473  0.4916665
 
 # Proportion of partisan gaps > 10%
 mean(p_gap$sign_gap >= .1)
-# [1] 0.2941176
 
 # Proportion of 'statistically significant' partisan gaps
 mean(p_gap$p.value <= .05)
-# [1] 0.459893
 
 # Proportion of signed gaps in the right direction that are significant
 mean(p_gap$p.value[p_gap$sign_gap > 0] <= .05)
-# [1] 0.5522388
 
 # Mean sample size on ^ questions
 mean(p_gap$n_rep[p_gap$sign_gap > 0] + p_gap$n_dem[p_gap$sign_gap > 0])
-# [1] 939.1269
 
 # Proportion of signed gaps in the right direction that are significant at 90%
 mean(p_gap$p.value[p_gap$sign_gap > 0] <= .1)
-# [1] 0.5895522
 
 # Proportion of sample where n_rep and n_dem > 100 each
 mean(p_gap$n_rep > 100 & p_gap$n_dem > 100)
-# [1] 0.8877005
 
 # Proportion with positive gaps significant with at least 100 per party
 mean(p_gap$p.value[p_gap$sign_gap > 0 & p_gap$n_rep >= 100 & p_gap$n_dem >= 100] <= .05)
 
 # Mean absolute gap
 mean(p_gap$abs_sign_gap)
-# [1] 0.09238132
 
 # Median absolute gap
 median(p_gap$abs_sign_gap)
-# [1] 0.06519015
 
 # Median absolute gap
 sd(p_gap$abs_sign_gap)
-# [1] 0.09207491
 
 # Actual partisan questions
 length(p_gap$sign_gap[p_gap$actual_partisan == 1])
 mean(p_gap$sign_gap[p_gap$actual_partisan == 1])
-# [1] 0.06746802
 
 # Mean R/D correct
 mean(p_gap$prop_r_correct)
-# [1] 0.4162878
 mean(p_gap$prop_d_correct)
-# [1] 0.415894
 
 ## no lean
 # Load dat
@@ -185,11 +166,8 @@ all_items_nolean <-  rbind(anes_fin_nolean, bullock_prior_nolean, jnj_nolean)
 all_fin_nolean <- all_items_nolean %>% left_join(metadata, by = "item_name")
 all_fin_nolean$sign_gap <- -1*all_fin_nolean$dem_minus_rep*all_fin_nolean$sign
 mean(all_fin_nolean$sign_gap)
-# [1] 0.0622685
 median(all_fin_nolean$sign_gap)
-# [1] 0.04576809
 sd(all_fin_nolean$sign_gap)
-# [1] 0.124097
 
 # 3. Item-wise Appendix Table
 # ----------------------------
@@ -271,7 +249,6 @@ p_retro_small$n_rep <- as.integer(p_retro_small$n_rep)
 
 # Mean gap on econ. retrospection items
 mean(p_retro_small$sign_gap)
-# [1] 0.1725713
 
 names(p_retro_small) <- c("Item", "Study", "Year", "R", "n(R)", "D", "n(D)", "Signed Gap", "$\\textit{p(Gap)}$")
 

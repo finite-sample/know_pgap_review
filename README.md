@@ -2,7 +2,7 @@
 
 **Carrie Roush and Gaurav Sood**
 
-How big are the gaps between what Democrats and Republicans know about politics? We assemble 162,083 responses to 187 knowledge items on 48 surveys. The average signed partisan gap is 6.5 percentage points, and about 30% of gaps run in the direction opposite to the one expected. Most question features do not predict gap size. Questions with vague response options have larger estimated absolute gaps, though the estimate is imprecise. Where gaps exist, they look more like motivated responding than real differences in factual knowledge.
+How big are the gaps between what Democrats and Republicans know about politics? We assemble 162,369 responses to 187 knowledge items on 48 surveys. The average signed partisan gap is 6.5 percentage points, and about 30% of gaps run in the direction opposite to the one expected. Most question features do not predict gap size. Questions with vague response options have larger estimated absolute gaps, though the estimate is imprecise. Where gaps exist, they look more like motivated responding than real differences in factual knowledge.
 
 Related: [know_pgap_format](https://github.com/finite-sample/know_pgap_format) (how survey instruments and scoring change the gap) and [know_pgap_cues](https://github.com/finite-sample/know_pgap_cues) (partisan cues and evaluations of the same economic figures).
 
@@ -12,7 +12,7 @@ Related: [know_pgap_format](https://github.com/finite-sample/know_pgap_format) (
 
 ### Table 1
 
-From the repository root, run `Rscript --vanilla scripts/04_density_plot_and_table.R` to rebuild the paper's exhibits from the archived item estimates. Run `Rscript --vanilla tests/table_1.R` to check the survey assignments, both outcomes, and the printed results. The exhibit script uses dplyr, readr, ggplot2, xtable, stargazer, and clubSandwich. The tests also use haven and sandwich. To rebuild the paper, run `latexmk -pdf partisan_gap_gs.tex` in `ms/`.
+From the repository root, run `Rscript --vanilla scripts/04_density_plot_and_table.R` to rebuild the paper's exhibits from the archived item estimates. Run `Rscript --vanilla tests/table_1.R` to check the survey assignments, both outcomes, and the printed results. Run `Rscript --vanilla tests/anes.R` to check the ANES recodes against the survey files and `Rscript --vanilla scripts/inflation_check.R` for the annual CPI comparison. The exhibit script uses dplyr, readr, ggplot2, xtable, stargazer, and clubSandwich. The tests also use haven and sandwich. To rebuild the paper, run `latexmk -pdf partisan_gap_gs.tex` in `ms/`.
 
 Figure 1 uses the signed gap. A negative value means that the party expected to answer more accurately did worse. Table 1 uses the absolute difference between the parties' correct-answer rates. The regression gives each item equal weight and includes study indicators. It uses survey-clustered CR2 standard errors and two-sided Satterthwaite tests. Degrees of freedom vary by coefficient because the surveys contribute unevenly to each comparison.
 
