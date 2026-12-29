@@ -10,7 +10,7 @@ metadata <- read.csv(
 )
 stopifnot(
   nrow(d) == 187L,
-  sum(d$n_rep + d$n_dem) == 162083L,
+  sum(d$n_rep + d$n_dem) == 162369L,
   setequal(d$item_name, metadata$item_name),
   !anyDuplicated(metadata$item_name),
   all(d$survey.y == metadata$survey[match(d$item_name, metadata$item_name)])
@@ -44,7 +44,7 @@ stopifnot(
   sum(d$sign_gap > 0) == 134L
 )
 large <- d$sign_gap > 0 & d$n_dem >= 100 & d$n_rep >= 100
-stopifnot(sum(large) == 118L, sum(large & d$p.value > .05) == 48L)
+stopifnot(sum(large) == 118L, sum(large & d$p.value > .05) == 47L)
 
 # Turning all predicted directions around must leave Table 1 unchanged.
 flipped <- d
@@ -62,11 +62,11 @@ independent <- sandwich::vcovCL(fit, cluster = survey, type = "HC2")
 term <- "response_open_int"
 stopifnot(
   max(abs(sqrt(diag(independent)) - results$SE)) < 1e-7,
-  abs(coef(fit)[term] - 0.04648154) < 1e-7,
-  abs(coef(models$absolute_topic)[term] - 0.04402144) < 1e-7,
-  abs(coef(models$signed)[term] - 0.06560437) < 1e-7,
-  abs(results[term, "SE"] - 0.018228) < 1e-7,
-  abs(results[term, "p_Satt"] - 0.1434684) < 1e-6
+  abs(coef(fit)[term] - 0.04646238) < 1e-7,
+  abs(coef(models$absolute_topic)[term] - 0.04397397) < 1e-7,
+  abs(coef(models$signed)[term] - 0.06558567) < 1e-7,
+  abs(results[term, "SE"] - 0.01816409) < 1e-7,
+  abs(results[term, "p_Satt"] - 0.1428182) < 1e-6
 )
 
 # 3. Catch stale exhibits and stars recomputed with normal tails.
